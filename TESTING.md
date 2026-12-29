@@ -2,6 +2,10 @@
 
 This document explains the comprehensive test suite and what each test category proves about the DDEX Go library's correctness and reliability.
 
+## Root element namespaces
+
+`TestMarshalRootNamespace` marshals each exported ERN, MEAD and PIE message type and reads the first start token back with `encoding/xml`. It checks the namespace URI and local name together. Declaring a prefix without using it on the root can pass a field-only round trip while leaving the element outside the DDEX namespace.
+
 ## Test Architecture Overview
 
 The test suite validates three critical aspects of the DDEX Go library:

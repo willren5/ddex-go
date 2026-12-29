@@ -14,6 +14,10 @@ const (
 
 // MarshalXML implements xml.Marshaler for NewReleaseMessage
 func (m *NewReleaseMessage) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
+	if start.Name.Space == "" && start.Name.Local == "NewReleaseMessage" {
+		start.Name.Local = NamespacePrefix + ":" + start.Name.Local
+	}
+
 	// Set default namespace values if empty
 	if m.XmlnsErn == "" {
 		m.XmlnsErn = Namespace
@@ -39,6 +43,10 @@ func (m *NewReleaseMessage) UnmarshalXML(d *xml.Decoder, start xml.StartElement)
 
 // MarshalXML implements xml.Marshaler for PurgeReleaseMessage
 func (m *PurgeReleaseMessage) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
+	if start.Name.Space == "" && start.Name.Local == "PurgeReleaseMessage" {
+		start.Name.Local = NamespacePrefix + ":" + start.Name.Local
+	}
+
 	// Set default namespace values if empty
 	if m.XmlnsErn == "" {
 		m.XmlnsErn = Namespace

@@ -378,6 +378,11 @@ func generateXMLMarshalingMethods(message MessageInfo, nsInfo *NamespaceInfo) st
 
 	// Add namespace population for root message types if we have namespace info
 	if nsInfo != nil && isRootMessage(message.Name) {
+		// Use the declared prefix for the default root without changing unqualified children.
+		sb.WriteString(fmt.Sprintf("\tif start.Name.Space == \"\" && start.Name.Local == %q {\n", message.Name))
+		sb.WriteString("\t\tstart.Name.Local = NamespacePrefix + \":\" + start.Name.Local\n")
+		sb.WriteString("\t}\n\n")
+
 		sb.WriteString("\t// Set default namespace values if empty\n")
 
 		// Generate field name based on prefix (XmlnsErn, XmlnsMead, XmlnsPie)

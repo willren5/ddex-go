@@ -14,6 +14,10 @@ const (
 
 // MarshalXML implements xml.Marshaler for PieMessage
 func (m *PieMessage) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
+	if start.Name.Space == "" && start.Name.Local == "PieMessage" {
+		start.Name.Local = NamespacePrefix + ":" + start.Name.Local
+	}
+
 	// Set default namespace values if empty
 	if m.XmlnsPie == "" {
 		m.XmlnsPie = Namespace
@@ -39,6 +43,10 @@ func (m *PieMessage) UnmarshalXML(d *xml.Decoder, start xml.StartElement) error 
 
 // MarshalXML implements xml.Marshaler for PieRequestMessage
 func (m *PieRequestMessage) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
+	if start.Name.Space == "" && start.Name.Local == "PieRequestMessage" {
+		start.Name.Local = NamespacePrefix + ":" + start.Name.Local
+	}
+
 	// Set default namespace values if empty
 	if m.XmlnsPie == "" {
 		m.XmlnsPie = Namespace

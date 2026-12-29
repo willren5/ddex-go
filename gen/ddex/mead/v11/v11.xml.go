@@ -14,6 +14,10 @@ const (
 
 // MarshalXML implements xml.Marshaler for MeadMessage
 func (m *MeadMessage) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
+	if start.Name.Space == "" && start.Name.Local == "MeadMessage" {
+		start.Name.Local = NamespacePrefix + ":" + start.Name.Local
+	}
+
 	// Set default namespace values if empty
 	if m.XmlnsMead == "" {
 		m.XmlnsMead = Namespace
